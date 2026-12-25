@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Obex</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+<header class="app-header">
+  <svg class="logo" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <span class="app-title">Obex</span>
+  <span id="subtitle" class="app-subtitle">Tab Lock</span>
+</header>
+
+<main id="setup-view" class="view hidden">
+  <p class="hint">Pick the tabs you need — the rest get blocked until the timer runs out.</p>
+
+  <div id="tab-list" class="tab-list"></div>
+  <p id="selection-count" class="selection-count">0 selected (max 4)</p>
+
+  <div class="section">
+    <p class="section-label">Lock duration</p>
+    <div id="duration-chips" class="chip-row">
+      <button class="chip" data-min="15">15m</button>
+      <button class="chip" data-min="25">25m</button>
+      <button class="chip" data-min="45">45m</button>
+      <button class="chip" data-min="60">1h</button>
+      <button class="chip" data-min="90">1.5h</button>
+    </div>
+    <div class="custom-duration">
+      <input id="custom-min" type="number" min="1" max="600" placeholder="Custom minutes" />
+    </div>
+  </div>
+
+  <button id="start-btn" class="primary-btn" disabled>Lock in &amp; start</button>
+  <p id="setup-error" class="error hidden"></p>
+</main>
+
+<main id="active-view" class="view hidden">
+  <div class="timer-ring">
+    <span id="timer-text" class="timer-text">00:00</span>
+  </div>
+  <p class="hint center">Locked to these tabs:</p>
+  <ul id="allowed-list" class="allowed-list"></ul>
+
+  <button id="end-btn" class="hold-btn">
+    <span class="hold-fill"></span>
+    <span class="hold-label">Hold to end early</span>
+  </button>
+</main>
+
+<script src="popup.js"></script>
+</body>
+</html>

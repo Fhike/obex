@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Obex — Tab Lock",
+  "version": "1.0.0",
+  "description": "Lock yourself into 2–4 tabs for a set time. No new tabs, no new windows, until the timer ends.",
+  "permissions": ["tabs", "storage", "alarms", "notifications"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
