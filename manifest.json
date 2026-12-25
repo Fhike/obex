@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Obex — Tab Lock",
-  "version": "1.0.0",
-  "description": "Lock yourself into 2–4 tabs for a set time. No new tabs, no new windows, until the timer ends.",
+  "version": "1.1.0",
+  "description": "Lock yourself into 1–4 tabs for a set time. Everything else stays locked until the timer ends.",
+  "minimum_chrome_version": "110",
   "permissions": ["tabs", "storage", "alarms", "notifications"],
   "background": {
     "service_worker": "background.js"

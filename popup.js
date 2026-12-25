@@ -1,4 +1,6 @@
 const MAX_TABS = 4;
+const MAX_DURATION_MIN = 600;
+const SAVED_KEY = "obexSavedLinks";
 
 function sendMsg(type, payload) {
   return new Promise((resolve) => {
@@ -132,7 +134,11 @@ function setupDurationControls() {
   customInput.addEventListener("input", () => {
     chips.forEach((c) => c.classList.remove("selected"));
     const v = Number(customInput.value);
-    chosenDuration = v > 0 ? v : null;
+    const valid = Number.isInteger(v) && v >= 1 && v <= MAX_DURATION_MIN;
+    chosenDuration = valid ? v : null;
+    if (!valid && customInput.value !== "") {
+      flashError(`Enter a whole number of minutes from 1 to ${MAX_DURATION_MIN}.`);
+    }
     updateStartButtonState();
   });
 }
@@ -147,9 +153,66 @@ async function onStartClick() {
   if (session) {
     showActiveView(session);
   } else {
-    btn.disabled = false;
-    flashError("Could not start the session. Try again.");
+    // the picked tabs are gone, so show what's open now
+    selectedTabIds = new Set();
+    await renderSetupView();
+    updateStartButtonState();
+    flashError("Those tabs are no longer open. Pick again.");
   }
+}
+
+// ---------- incognito gap ----------
+
+// Only the user can let an extension into incognito, so all we can do is point the way.
+async function renderIncognitoWarning() {
+  const covered = await chrome.extension.isAllowedIncognitoAccess();
+  document.getElementById("incognito-warning").classList.toggle("hidden", covered);
+}
+
+function openIncognitoSetting() {
+  chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` });
+}
+
+// ---------- links blocked during a session ----------
+
+async function getSavedLinks() {
+  return (await chrome.storage.local.get(SAVED_KEY))[SAVED_KEY] || [];
+}
+
+async function renderSavedList() {
+  const links = await getSavedLinks();
+  document.getElementById("saved-section").classList.toggle("hidden", links.length === 0);
+  const list = document.getElementById("saved-list");
+  list.innerHTML = "";
+  for (const url of links) {
+    const btn = document.createElement("button");
+    btn.className = "saved-link";
+    btn.textContent = url.replace(/^https?:\/\//, "");
+    btn.title = url;
+    btn.addEventListener("click", () => openSavedLink(url));
+    const li = document.createElement("li");
+    li.appendChild(btn);
+    list.appendChild(li);
+  }
+}
+
+async function openSavedLink(url) {
+  await chrome.tabs.create({ url, active: false });
+  const links = await getSavedLinks();
+  await chrome.storage.local.set({ [SAVED_KEY]: links.filter((l) => l !== url) });
+  renderSavedList();
+}
+
+async function clearSavedLinks() {
+  await chrome.storage.local.remove(SAVED_KEY);
+  renderSavedList();
+}
+
+async function renderSavedCount() {
+  const count = (await getSavedLinks()).length;
+  const el = document.getElementById("saved-count");
+  el.classList.toggle("hidden", count === 0);
+  el.textContent = `${count} link${count === 1 ? "" : "s"} saved for when you're done`;
 }
 
 // ---------- active view ----------
@@ -175,6 +238,7 @@ function showActiveView(session) {
     li.textContent = t.title || hostOf(t.url);
     list.appendChild(li);
   }
+  renderSavedCount();
 
   const timerEl = document.getElementById("timer-text");
   const tick = () => {
@@ -202,6 +266,8 @@ function showSetupView() {
   document.querySelectorAll("#duration-chips .chip").forEach((c) => c.classList.remove("selected"));
   document.getElementById("custom-min").value = "";
   renderSetupView();
+  renderIncognitoWarning();
+  renderSavedList();
 }
 
 // hold-to-end button: press and hold ~1.4s to confirm
@@ -217,7 +283,7 @@ function setupHoldToEnd() {
     const pct = Math.min(100, (elapsed / HOLD_MS) * 100);
     fill.style.width = pct + "%";
     if (pct >= 100) {
-      btn.classList.remove("danger-ready");
+      cancel();
       endSessionNow();
     } else {
       holdTimer = requestAnimationFrame(step);
@@ -225,6 +291,7 @@ function setupHoldToEnd() {
   };
 
   const start = () => {
+    cancelAnimationFrame(holdTimer); // touch also fires mousedown; keep a single loop
     startTs = Date.now();
     btn.classList.add("danger-ready");
     holdTimer = requestAnimationFrame(step);
@@ -266,5 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupDurationControls();
   setupHoldToEnd();
   document.getElementById("start-btn").addEventListener("click", onStartClick);
+  document.getElementById("incognito-btn").addEventListener("click", openIncognitoSetting);
+  document.getElementById("clear-saved-btn").addEventListener("click", clearSavedLinks);
   renderApp();
 });
