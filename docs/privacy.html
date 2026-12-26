@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obex privacy policy</title>
+<meta name="description" content="What the Obex browser extension stores, why, and for how long.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --text: #1d1f26; --muted: #5d6170; --line: #dfe1e7; --accent: #c81e1e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15161a; --text: #e9eaee; --muted: #a3a7b5; --line: #2b2e38; --accent: #fca5a5; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
+  h1 { margin: 0; font-size: 2.1rem; line-height: 1.2; letter-spacing: -0.02em; }
+  h2 { margin: 2.75rem 0 0.5rem; font-size: 1.25rem; }
+  h3 { margin: 0; font-size: 1rem; }
+  p { margin: 0 0 1rem; }
+  .date, .data p:last-child { color: var(--muted); }
+  .date { margin: 0.5rem 0 2rem; }
+  .data { padding: 1rem 0; border-top: 1px solid var(--line); }
+  .data p { margin: 0.2rem 0 0; }
+  .data:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 1.25rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Obex privacy policy</h1>
+  <p class="date">Last updated: 26 December 2026</p>
+
+  <p>Obex has no accounts, ads, analytics or servers. The developer never receives any of your
+    data. What Obex needs to work is stored in your own browser, on your own device.</p>
+
+  <h2>What Obex handles</h2>
+  <div class="data">
+    <h3>Titles, addresses and icons of your open tabs</h3>
+    <p>To list them in the popup so you can pick some.</p>
+    <p>Kept only while the popup is open.</p>
+  </div>
+  <div class="data">
+    <h3>Titles and addresses of the tabs you pick, and the session's start and end time</h3>
+    <p>To keep the lock on those tabs and resume after a browser restart.</p>
+    <p>Deleted when the session ends.</p>
+  </div>
+  <div class="data">
+    <h3>Browser-assigned ID numbers of your open tabs</h3>
+    <p>To tell which tabs are locked.</p>
+    <p>Deleted when the session ends.</p>
+  </div>
+  <div class="data">
+    <h3>Addresses of links blocked during a session, up to 100</h3>
+    <p>So you can open them afterwards.</p>
+    <p>Kept until you open them, choose Clear all, or remove Obex.</p>
+  </div>
+  <p>Obex does not read the contents of pages, or what you type into them.</p>
+
+  <h2>Incognito tabs</h2>
+  <p>If you allow Obex in incognito, the addresses of those tabs are kept in memory only and are
+    never written to disk. Links blocked in incognito are not saved.</p>
+
+  <h2>Sharing</h2>
+  <p>Obex doesn't sell, share or send your data to anyone.</p>
+  <p>To show a site's icon next to its tab in the popup, your browser may load that icon from the
+    site itself, as it does when you visit the site.</p>
+
+  <h2>Your choices</h2>
+  <p>End a session at any time from the popup, and clear saved links with Clear all. Removing Obex
+    from your browser deletes everything it has stored.</p>
+
+  <h2>Changes and contact</h2>
+  <p>Changes to this policy will be posted on this page with a new date. For questions,
+    <a href="https://github.com/Fhike/obex/issues">open an issue on GitHub</a>.</p>
+</main>
+</body>
+</html>

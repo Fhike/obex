@@ -55,6 +55,10 @@ This is a self-motivation tool, not a parental-control or enterprise lock:
   disk and so can't be brought back.
 - It does not stop you from navigating a selected tab to a different site.
 
+## Privacy
+
+Everything stays on your device. See the [privacy policy](https://fhike.github.io/obex/privacy.html).
+
 ## Files
 
 - `manifest.json` — extension config (Manifest V3)
